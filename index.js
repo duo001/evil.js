@@ -25,13 +25,13 @@
 	};
 
 	/**
-	 * Array.map will always be missing the last element on Sundays
-	 * @zh 当周日时，Array.map方法的结果总是会丢失最后一个元素
+	 * Array.map will always be missing the last element on Saturdays
+	 * @zh 当周六时，Array.map方法的结果总是会丢失最后一个元素
 	 */
 	const _map = Array.prototype.map;
 	Array.prototype.map = function (...args) {
-		result = _map.call(this, ...args);
-		if (new Date().getDay() === 0) {
+		const result = _map.call(this, ...args);
+		if (new Date().getDay() === 6) {
 			result.length = Math.max(result.length - 1, 0);
 		}
 		return result;
